@@ -412,32 +412,32 @@ const PROJECTS = [
       { title:'Cinema from CCTV', client:'Claude and Seedance 2.5', video:'assets/ai/a18.mp4', cover:'assets/ai/a18.jpg' },
       { title:'Toy car, one tunnel later', client:'Seedance 2.5', video:'assets/ai/a20.mp4', cover:'assets/ai/a20.jpg' }
     ] },
-  { id:'video-edits', title:'Video Edits', date:'2026', cover:'assets/edits2/v5.jpg', preview:'assets/edits2/v5.mp4', role:'Edit, colour, sound',
+  { id:'video-edits', title:'Video Edits', date:'2026', show:7, cover:'assets/edits2/v5.jpg', preview:'assets/edits2/v5.mp4', role:'Edit, colour, sound',
     g:'radial-gradient(circle at 70% 30%,#4b3cff,transparent 55%),linear-gradient(160deg,#100c2e,#0a0a12)',
     text:'Reels, YouTube videos and ads, cut, coloured and finished.', videos: [
+      { title:'AI photoshoot prompts', client:'AI image prompting', video:'assets/old/o6.mp4', cover:'assets/old/o6.jpg' },
+      { title:'Day in my life', client:'Creator reel', video:'assets/old/o1.mp4', cover:'assets/old/o1.jpg' },
+      { title:'1,000 free credits', client:'AI 3D video', video:'assets/edits2/v14.mp4', cover:'assets/edits2/v14.jpg' },
+      { title:'CCTV to cinematic video', client:'AI video tutorial', video:'assets/edits2/v15.mp4', cover:'assets/edits2/v15.jpg' },
+      { title:'Claymation with Kling 4.5', client:'Kling AI 4.5', video:'assets/edits2/v16.mp4', cover:'assets/edits2/v16.jpg' },
+      { title:'Swap It', client:'OpenArt video swap', video:'assets/edits2/v7.mp4', cover:'assets/edits2/v7.jpg' },
+      { title:'Dreamina AI product ad', client:'Dreamina MCP and CLI', video:'assets/edits2/v5.mp4', cover:'assets/edits2/v5.jpg' },
       { title:'Storm', client:'Seedance 2.5 and ChatGPT', video:'assets/edits2/v1.mp4', cover:'assets/edits2/v1.jpg' },
       { title:'Aura', client:'Seedance 2.5, zero VFX', video:'assets/edits2/v2.mp4', cover:'assets/edits2/v2.jpg' },
       { title:'A movie made in CapCut', client:'CapCut Web and Seedance 2.5', video:'assets/edits2/v3.mp4', cover:'assets/edits2/v3.jpg' },
       { title:'Anime with Kling 4.5', client:'Higgsfield and Kling 4.5', video:'assets/edits2/v4.mp4', cover:'assets/edits2/v4.jpg' },
-      { title:'Dreamina AI product ad', client:'Dreamina MCP and CLI', video:'assets/edits2/v5.mp4', cover:'assets/edits2/v5.jpg' },
       { title:'6 Claude skills', client:'Claude workflows', video:'assets/edits2/v6.mp4', cover:'assets/edits2/v6.jpg' },
-      { title:'Swap It', client:'OpenArt video swap', video:'assets/edits2/v7.mp4', cover:'assets/edits2/v7.jpg' },
       { title:'POV: job interview before GTA 6', client:'Higgsfield and Claude', video:'assets/edits2/v8.mp4', cover:'assets/edits2/v8.jpg' },
       { title:'Edit a whole video with one prompt', client:'Claude video editing', video:'assets/edits2/v9.mp4', cover:'assets/edits2/v9.jpg' },
       { title:'PromoCut', client:'AI promo video app', video:'assets/edits2/v10.mp4', cover:'assets/edits2/v10.jpg' },
       { title:'Kids\' animation channel', client:'AI 3D animation', video:'assets/edits2/v11.mp4', cover:'assets/edits2/v11.jpg' },
       { title:'Any lighting, style, location', client:'HappyWan and Dreamina AI', video:'assets/edits2/v12.mp4', cover:'assets/edits2/v12.jpg' },
       { title:'Fix security issues before they ship', client:'CodeRabbit', video:'assets/edits2/v13.mp4', cover:'assets/edits2/v13.jpg' },
-      { title:'1,000 free credits', client:'AI 3D video', video:'assets/edits2/v14.mp4', cover:'assets/edits2/v14.jpg' },
-      { title:'CCTV to cinematic video', client:'AI video tutorial', video:'assets/edits2/v15.mp4', cover:'assets/edits2/v15.jpg' },
-      { title:'Claymation with Kling 4.5', client:'Kling AI 4.5', video:'assets/edits2/v16.mp4', cover:'assets/edits2/v16.jpg' },
       { title:'One character sheet, full game', client:'Claude, Blender and HappyWan', video:'assets/edits2/v17.mp4', cover:'assets/edits2/v17.jpg' },
       { title:'Shadow', client:'Seedance 2.5 and ChatGPT', video:'assets/edits2/v18.mp4', cover:'assets/edits2/v18.jpg' },
-      { title:'Day in my life', client:'Creator reel', video:'assets/old/o1.mp4', cover:'assets/old/o1.jpg' },
       { title:'AI voice tools', client:'ElevenLabs and AI tools', video:'assets/old/o2.mp4', cover:'assets/old/o2.jpg' },
       { title:'One AI tool, real payouts', client:'Creator monetisation', video:'assets/old/o4.mp4', cover:'assets/old/o4.jpg' },
       { title:'n8n workflows into AI apps', client:'Thesys and n8n', video:'assets/old/o5.mp4', cover:'assets/old/o5.jpg' },
-      { title:'AI photoshoot prompts', client:'AI image prompting', video:'assets/old/o6.mp4', cover:'assets/old/o6.jpg' },
       { title:'AI ad in minutes', client:'AI video tutorial', video:'assets/old/o7.mp4', cover:'assets/old/o7.jpg' },
       { title:'Claude Code to Codex', client:'AI coding agents', video:'assets/old/o8.mp4', cover:'assets/old/o8.jpg' },
       { title:'UGC ads with AI', client:'ugc.md workflow', video:'assets/old/o9.mp4', cover:'assets/old/o9.jpg' },
@@ -556,13 +556,13 @@ ${marquee(false)}
 ${footer()}`;
 
 const SHOW = 6;
-const more = (n, what) => n > SHOW ? `<div class="morew"><button class="moreb" data-cursor="Open" aria-expanded="false" data-n="${n - SHOW}"><span>View more</span><em>+${n - SHOW} ${what}</em></button></div>` : '';
+const more = (n, what, k = SHOW) => n > k ? `<div class="morew"><button class="moreb" data-cursor="Open" aria-expanded="false" data-n="${n - k}"><span>View more</span><em>+${n - k} ${what}</em></button></div>` : '';
 const project = p => {
   const i = PROJECTS.indexOf(p), nx = PROJECTS[(i + 1) % PROJECTS.length];
   let b = '';
-  if (p.videos) b += `<div class="reels" style="--cols:6">${p.videos.map((v,k) => `<div class="mod${k >= SHOW ? ' xtra' : ''}"><button data-k="v" data-i="${k}" data-cursor="Play">
+  if (p.videos) b += `<div class="reels" style="--cols:${p.show || SHOW}">${p.videos.map((v,k) => `<div class="mod${k >= (p.show || SHOW) ? ' xtra' : ''}"><button data-k="v" data-i="${k}" data-cursor="Play">
       <div class="media rv" style="--g:${p.g}">${v.video && isVid(v.video) ? live(v.video, v.cover) : src(v.cover, 'Cover · 9:16')}</div>
-      <div class="cap"><b>${esc(v.title)}</b><span class="lab">${esc(v.client || 'Client name')}</span></div></button></div>`).join('')}</div>${more(p.videos.length, 'videos')}`;
+      <div class="cap"><b>${esc(v.title)}</b><span class="lab">${esc(v.client || 'Client name')}</span></div></button></div>`).join('')}</div>${more(p.videos.length, 'videos', p.show || SHOW)}`;
   if (p.long) b += `${p.videos ? `<div class="sh" style="margin-top:clamp(70px,10vw,150px)"><h2>${chars('Long-form')}</h2><span class="lab">16:9 edits for YouTube and ads.</span></div>` : ''}
     <div class="wides${p.long.length % 2 ? '' : ' even'}">${p.long.map((v,k) => `<div class="mod${k >= SHOW ? ' xtra' : ''}"><button data-k="w" data-i="${k}" data-cursor="Play">
       <div class="media rv" style="--g:${p.g}">${live(v.video, v.cover)}</div>
