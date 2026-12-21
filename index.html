@@ -202,6 +202,7 @@ footer .lab{margin-bottom:18px}
 @media(max-width:640px){.pmeta{grid-template-columns:minmax(0,1fr)}}
 .mods{display:grid;gap:clamp(40px,7vw,110px)}
 .mod button{display:block;width:100%;text-align:left}
+.reels[style*="--cols:3"]{max-width:1100px;margin-inline:auto}
 .reels{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:clamp(24px,3vw,44px) clamp(10px,1.4vw,20px)}
 @media(max-width:1100px){.reels{--cols:x;grid-template-columns:repeat(3,minmax(0,1fr))}.reels.even2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.reels{--cols:x;grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -215,7 +216,7 @@ footer .lab{margin-bottom:18px}
 .thumbs .media .in{inset:0}
 @media(max-width:600px){.thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,44px) clamp(10px,1.4vw,20px)}
-.wides .mod:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - clamp(5px,.7vw,10px));justify-self:center}
+.wides:not(.open) .lastv,.wides .mod:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - clamp(5px,.7vw,10px));justify-self:center}
 .pfeat{position:relative;height:100svh;min-height:420px;margin-bottom:clamp(60px,8vw,120px);overflow:hidden}
 .pfeat button{all:unset;display:block;position:absolute;inset:0;cursor:pointer}
 .pfeat video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -225,7 +226,7 @@ footer .lab{margin-bottom:18px}
 @media(max-width:700px){.pfeat{height:auto;min-height:0}.pfeat button{position:relative}.pfeat video{position:relative;display:block;aspect-ratio:16/9;height:auto}.pfeat::after{display:none}.pfeat .fcap{position:static;padding:16px 20px 0;gap:6px}.pfeat .fcap b{font-size:24px}}
 .wides .media{aspect-ratio:16/9;border-radius:10px}
 .wides .media .in{inset:0}
-@media(max-width:600px){.wides{grid-template-columns:minmax(0,1fr)}.wides .mod:last-child:nth-child(odd){width:auto}}
+@media(max-width:600px){.wides{grid-template-columns:minmax(0,1fr)}.wides:not(.open) .lastv,.wides .mod:last-child:nth-child(odd){width:auto}}
 .posters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)}
 .posters button{display:block;aspect-ratio:1/1;overflow:hidden;border-radius:10px}
 .posters img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
@@ -400,10 +401,11 @@ const PROJECTS = [
   { id:'ai-videos', title:'AI Videos', date:'2026', cover:'assets/ai/ai-cover.jpg', preview:'assets/ai/ai-cover.mp4', role:'Concept, generation, edit',
     g:'radial-gradient(circle at 30% 25%,#ff4a1c,transparent 55%),linear-gradient(160deg,#2a0e08,#0e0a0a)',
     text:'AI-generated films, ads and visuals, built from a script to the final render.',
-    feature: { title:'Shift: the battle', client:'AI cinematic film', video:'assets/ai/a1.mp4', loop:'assets/ai/a1-loop.mp4', cover:'assets/ai/a1.jpg' }, videos: [
-      { title:'Storm', client:'Seedance 2.5 and ChatGPT', video:'assets/ai/a2.mp4', cover:'assets/ai/a2.jpg' },
+    feature: { title:'Shift: the battle', client:'AI cinematic film', video:'assets/ai/a1.mp4', loop:'assets/ai/a1-loop.mp4', cover:'assets/ai/a1.jpg' }, show:3, showLong:5, videos: [
       { title:'Nuvora earbuds ad', client:'Dreamina AI and Nano Banana', video:'assets/ai/a3.mp4', cover:'assets/ai/a3.jpg' },
       { title:'Swap It', client:'OpenArt video swap', video:'assets/ai/a4.mp4', cover:'assets/ai/a4.jpg' },
+      { title:'Halloween dreamscape', client:'Miora AI', video:'assets/ai/a27.mp4', cover:'assets/ai/a27.jpg' },
+      { title:'Storm', client:'Seedance 2.5 and ChatGPT', video:'assets/ai/a2.mp4', cover:'assets/ai/a2.jpg' },
       { title:'Angel vs demon', client:'Artlist and Seedance', video:'assets/ai/a6.mp4', cover:'assets/ai/a6.jpg' },
       { title:'Movie grades in one prompt', client:'Claude colour grading', video:'assets/ai/a7.mp4', cover:'assets/ai/a7.jpg' },
       { title:'SNAKR chips ad', client:'Dreamina Canvas and Seedance', video:'assets/ai/a8.mp4', cover:'assets/ai/a8.jpg' },
@@ -415,6 +417,11 @@ const PROJECTS = [
       { title:'Burn the hook', client:'Seedance 2.5 and ChatGPT', video:'assets/ai/a19.mp4', cover:'assets/ai/a19.jpg' }
     ],
     long: [
+      { title:'Gladiator arena fight', client:'OpenArt Director', video:'assets/ai/a23.mp4', cover:'assets/ai/a23.jpg' },
+      { title:'Viking battle film', client:'OpenArt Director', video:'assets/ai/a25.mp4', cover:'assets/ai/a25.jpg' },
+      { title:'13 years. One last ride.', client:'AI GTA tribute film', video:'assets/ai/a28.mp4', cover:'assets/ai/a28.jpg' },
+      { title:'A day as a pharaoh', client:'OpenArt Director', video:'assets/ai/a24.mp4', cover:'assets/ai/a24.jpg' },
+      { title:'Kling 4.0 cinematic shots', client:'Kling 4.0 on Artlist', video:'assets/ai/a26.mp4', cover:'assets/ai/a26.jpg' },
       { title:'Santa caught on camera', client:'Higgsfield', video:'assets/ai/a11.mp4', cover:'assets/ai/a11.jpg' },
       { title:'Any lighting, style, location', client:'HappyWan and Dreamina AI', video:'assets/ai/a5.mp4', cover:'assets/ai/a5.jpg' },
       { title:'$2K lighting for $1', client:'MAGI-2', video:'assets/ai/a9.mp4', cover:'assets/ai/a9.jpg' },
@@ -571,10 +578,10 @@ const project = p => {
   if (p.videos) b += `<div class="reels" style="--cols:${p.show || SHOW}">${p.videos.map((v,k) => `<div class="mod${k >= (p.show || SHOW) ? ' xtra' : ''}"><button data-k="v" data-i="${k}" data-cursor="Play">
       <div class="media rv" style="--g:${p.g}">${v.video && isVid(v.video) ? live(v.video, v.cover) : src(v.cover, 'Cover · 9:16')}</div>
       <div class="cap"><b>${esc(v.title)}</b><span class="lab">${esc(v.client || 'Client name')}</span></div></button></div>`).join('')}</div>${more(p.videos.length, 'videos', p.show || SHOW)}`;
-  if (p.long) b += `${p.videos ? `<div class="sh" style="margin-top:clamp(70px,10vw,150px)"><h2>${chars('Long-form')}</h2><span class="lab">16:9 edits for YouTube and ads.</span></div>` : ''}
-    <div class="wides${p.long.length % 2 ? '' : ' even'}">${p.long.map((v,k) => `<div class="mod${k >= SHOW ? ' xtra' : ''}"><button data-k="w" data-i="${k}" data-cursor="Play">
+  if (p.long) b += `${p.videos ? `<div class="sh" style="margin-top:clamp(70px,10vw,150px)"><h2>${chars('Long-form')}</h2><span class="lab">${p.id === 'ai-videos' ? 'Cinematic AI films and ads.' : '16:9 edits for YouTube and ads.'}</span></div>` : ''}
+    <div class="wides${p.long.length % 2 ? '' : ' even'}">${p.long.map((v,k) => `<div class="mod${k >= (p.showLong || SHOW) ? ' xtra' : ''}${k === (p.showLong || SHOW) - 1 && (p.showLong || SHOW) % 2 && p.long.length > (p.showLong || SHOW) ? ' lastv' : ''}"><button data-k="w" data-i="${k}" data-cursor="Play">
       <div class="media rv" style="--g:${p.g}">${live(v.video, v.cover)}</div>
-      <div class="cap"><b>${esc(v.title)}</b><span class="lab">${esc(v.client)}</span></div></button></div>`).join('')}</div>${more(p.long.length, 'videos')}`;
+      <div class="cap"><b>${esc(v.title)}</b><span class="lab">${esc(v.client)}</span></div></button></div>`).join('')}</div>${more(p.long.length, 'videos', p.showLong || SHOW)}`;
   if (p.images) b += `<div class="thumbs" style="--cols:${[4, 5, 3].find(c => p.images.length % c === 0) || 5}">${p.images.map((v,k) => `<div class="mod"><button data-k="i" data-i="${k}" data-cursor="Open" aria-label="${esc(v.title)}">
       <div class="media rv" style="--g:${p.g}">${src(v.cover, 'Thumbnail · 9:16')}</div>
       ${v.client ? `<div class="cap"><b>${esc(v.title)}</b><span class="lab">${esc(v.client)}</span></div>` : ''}</button></div>`).join('')}</div>`;
