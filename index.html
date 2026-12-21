@@ -132,7 +132,10 @@ nav a,.back{white-space:nowrap}
 .media .ph span{border:1px dashed rgba(255,255,255,.35);border-radius:999px;padding:6px 14px}
 .media .glow{position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}
 .tile:hover .glow{opacity:1}
+.media .live{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;background:rgba(10,10,11,.6);color:#fff;font-size:12px;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;pointer-events:none}
+.media .live i{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.25}}
+.playing .media .live{opacity:1;transform:none}
 .media .num{position:absolute;top:16px;left:18px;font:600 14px Geist,system-ui,sans-serif;color:#fff;mix-blend-mode:difference}
 .meta{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-top:18px;border-bottom:1px solid var(--line);padding-bottom:14px}
 .meta h3{font-size:clamp(22px,2.2vw,34px)}
@@ -322,6 +325,7 @@ html.touch header{-webkit-backdrop-filter:none;backdrop-filter:none}
   .mod .cap{padding-top:9px}
   .mod .cap b{font-size:14.5px;line-height:1.25}
   .mod .cap .lab{font-size:11.5px;line-height:1.35}
+  .media .live{left:8px;bottom:8px;padding:4px 8px;font-size:10.5px}
   .wides{gap:26px}
   .nextp{padding-block:64px;margin-top:56px}
   .nextp .big{font-size:clamp(40px,13vw,64px)}
@@ -431,10 +435,9 @@ const PROJECTS = [
       { title:'Cinema from CCTV', client:'Claude and Seedance 2.5', video:'assets/ai/a18.mp4', cover:'assets/ai/a18.jpg' },
       { title:'Toy car, one tunnel later', client:'Seedance 2.5', video:'assets/ai/a20.mp4', cover:'assets/ai/a20.jpg' }
     ] },
-  { id:'ugc-videos', title:'UGC Videos', date:'2026', cover:'assets/ugc/u1.jpg', preview:'assets/ugc/u1.mp4', role:'Script, AI creator, edit',
+  { id:'ugc-videos', title:'UGC Videos', date:'2026', show:5, cover:'assets/ugc/u2.jpg', preview:'assets/ugc/u2.mp4', role:'Script, AI creator, edit',
     g:'radial-gradient(circle at 40% 30%,#ff5fa2,transparent 55%),linear-gradient(160deg,#2a0b1c,#0d0a0c)',
     text:'AI UGC ads: real-feeling creator videos for products and apps, made without a shoot.', videos: [
-      { title:'Tap to pay', client:'App UGC ad', video:'assets/ugc/u1.mp4', cover:'assets/ugc/u1.jpg' },
       { title:'Tropical Blast drink', client:'Drink UGC ad', video:'assets/ugc/u2.mp4', cover:'assets/ugc/u2.jpg' },
       { title:'Florea night cream', client:'Skincare UGC ad', video:'assets/ugc/u3.mp4', cover:'assets/ugc/u3.jpg' },
       { title:'Florea morning routine', client:'Skincare UGC ad', video:'assets/ugc/u4.mp4', cover:'assets/ugc/u4.jpg' },
@@ -520,7 +523,7 @@ const src = (s, label) => !s ? `<div class="ph"><span>${esc(label)}</span></div>
   : isVid(s) ? `<div class="in"><video src="${esc(s)}" muted loop playsinline autoplay></video></div>` : `<div class="in"><img src="${esc(s)}" alt="" loading="lazy"></div>`;
 // a real video used as its own cover: shows a still frame, plays live on hover (or when scrolled into view on phones)
 const live = (video, poster, label) => video
-  ? `<div class="in"><video data-live src="${esc(video)}"${poster ? ` poster="${esc(poster)}"` : ''} muted loop playsinline preload="metadata"></video></div>`
+  ? `<div class="in"><video data-live src="${esc(video)}"${poster ? ` poster="${esc(poster)}"` : ''} muted loop playsinline preload="metadata"></video></div><span class="live"><i></i>Live preview</span>`
   : src(poster, label);
 const chars = t => String(t).split(' ').map(w => `<span class="w">${[...w].map(ch => `<span class="c">${esc(ch)}</span>`).join('')}</span>`).join(' ');
 const pad2 = n => String(n).padStart(2, '0');
