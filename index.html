@@ -160,6 +160,9 @@ nav a,.back{white-space:nowrap}
 .svc h3{font-size:clamp(24px,4vw,62px)}
 .svc p{color:var(--soft)}
 .svc .n{font:600 14px Geist,system-ui,sans-serif;color:var(--soft);padding-left:4px}
+.trust{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 22px;margin-top:clamp(28px,4vw,48px);font-size:clamp(17px,1.6vw,22px);color:#cfc9bf}
+.trust a{color:var(--ink);border-bottom:1px solid var(--acc);transition:color .3s}
+.trust a:hover{color:var(--acc)}
 @media(max-width:700px){.svc a{grid-template-columns:40px minmax(0,1fr)}.svc p{grid-column:2}}
 #trail{position:fixed;inset:0;width:100%;height:100%;z-index:35;pointer-events:none;display:none}
 #dot{position:fixed;top:0;left:0;z-index:36;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;pointer-events:none;display:none;opacity:0;transition:opacity .3s}
@@ -247,19 +250,6 @@ footer .lab{margin-bottom:18px}
 .nextp{display:block;padding-block:clamp(80px,12vw,180px);border-top:1px solid var(--line);margin-top:clamp(60px,9vw,140px)}
 .nextp .big{font-size:clamp(36px,8.8vw,160px)}
 
-/* about */
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,6vw,100px);align-items:start}
-.about .media{aspect-ratio:4/5}
-.bio p{font-size:clamp(18px,1.6vw,22px);color:#cfc9bf;margin-top:18px;max-width:46ch}
-form{display:grid;gap:22px;margin-top:44px}
-.fld{position:relative}
-.fld input,.fld textarea{width:100%;font:inherit;font-size:18px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:24px 0 10px;border-radius:0}
-.fld label{position:absolute;left:0;top:24px;color:var(--soft);transition:transform .4s var(--ease),font-size .4s;pointer-events:none;transform-origin:left}
-.fld input:focus,.fld textarea:focus{outline:0;border-color:var(--acc)}
-.fld input:focus+label,.fld input:not(:placeholder-shown)+label,.fld textarea:focus+label,.fld textarea:not(:placeholder-shown)+label{transform:translateY(-22px) scale(.78)}
-.send{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;background:var(--acc);color:#0a0a0b;font:600 16px Geist,system-ui,sans-serif}
-.note{font-size:14px;color:var(--soft)}
-@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
 
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:97;background:rgba(10,10,11,.96);display:none;place-items:center;padding:16px}
@@ -364,7 +354,6 @@ html.touch header{-webkit-backdrop-filter:none;backdrop-filter:none}
   <nav>
     <button class="back" id="back" hidden data-mag>← Back</button>
     <a href="#work" data-r="work" data-mag>Works</a>
-    <a href="#about" data-r="about" data-mag>About me</a>
     <a href="#contact" class="talk" data-mag>Let's talk</a>
   </nav>
 </header>
@@ -522,6 +511,13 @@ const SERVICES = [
   ['Content creation','Ideas, scripts, shoots and posting, made from scratch.'],
   ['Account management','We run client accounts end to end, every week.']
 ];
+const AUTO = [
+  ['Scripting','Hooks and scripts written for your brand, your audience and your goals.','contact'],
+  ['AI video creation','Scenes, creators and visuals generated with AI, directed like real productions.','ai-videos'],
+  ['Video editing','Pacing, sound, colour and motion, cut and ready to post.','video-edits'],
+  ['Captions','Clean, on-brand captions on every video, built to keep people watching.','contact']
+];
+const CREATORS = [['@fabionkallaku','https://www.instagram.com/fabionkallaku/'],['@adam.godigital','https://www.instagram.com/adam.godigital/']];
 /* ======================= END OF CONTENT ======================= */
 
 const G = window.gsap, ST = window.ScrollTrigger, L = window.Lenis;
@@ -557,7 +553,7 @@ const marquee = (alt) => `<div class="mq ${alt ? 'alt' : ''}"><div class="tr">${
 
 const footer = () => `<footer class="pad" id="contact">
   <div class="lab">Have a project in mind?</div>
-  <a class="big" href="#about" data-cursor="Write">Let's talk<span class="fill" aria-hidden="true">Let's talk</span></a>
+  <a class="big" href="mailto:${esc(BRAND.email)}" data-cursor="Write">Let's talk<span class="fill" aria-hidden="true">Let's talk</span></a>
   <div class="fgrid">
     <dl><dt class="lab">Email</dt><dd><a href="mailto:${esc(BRAND.email)}">${esc(BRAND.email)}</a></dd></dl>
     <dl><dt class="lab">Social</dt><dd>${BRAND.socials.map(([n,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" data-mag>${esc(n)} ↗</a>`).join('')}</dd></dl>
@@ -592,8 +588,9 @@ ${marquee(false)}
 </section>
 <section class="sec pad state"><p id="stmt">${esc(BRAND.statement).split(' ').map(w => `<span class="wd">${w}</span>`).join(' ')}</p></section>
 <section class="sec pad" style="padding-top:0">
-  <div class="sh"><h2>${chars('Services')}</h2><span class="lab">What we do, end to end.</span></div>
-  <div class="svc" id="svc">${SERVICES.map(([t,d],i) => `<a href="#${i < PROJECTS.length ? PROJECTS[i].id : 'contact'}" data-g="${PROJECTS[i % PROJECTS.length].g}"><span class="n">${pad2(i+1)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></a>`).join('')}</div>
+  <div class="sh"><h2>${chars('End to end.')}<br>${chars('Fully automated.')}</h2><span class="lab">We build and run your whole content system: from the first script to the captioned, ready-to-post video. You approve, we deliver.</span></div>
+  <div class="svc" id="svc">${AUTO.map(([t,d,h],i) => `<a href="#${h}" data-g="${PROJECTS[i % PROJECTS.length].g}"><span class="n">${pad2(i+1)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></a>`).join('')}</div>
+  <p class="trust"><span class="lab">Trusted by creators</span><span>${CREATORS.map(([n,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" data-cursor="Open">${esc(n)}</a>`).join(', ')} and many more.</span></p>
 </section>
 ${footer()}`;
 
@@ -632,21 +629,6 @@ const project = p => {
   </section>${footer()}`;
 };
 
-const about = () => `<section class="phero pad">
-  <h1><span class="line">${chars('About')}</span><span class="line acc">${chars('me')}</span></h1>
-</section>
-<section class="pad sec" style="padding-top:0"><div class="about">
-  <div class="media rv" style="--g:${PROJECTS[0].g}">${src(BRAND.photo, 'Your photo · 4:5')}</div>
-  <div class="bio">${BRAND.bio.map(t => `<p class="fade">${esc(t)}</p>`).join('')}
-    <form id="form" class="fade">
-      <div class="fld"><input id="f-name" placeholder=" " required><label for="f-name">Your name</label></div>
-      <div class="fld"><input id="f-email" type="email" placeholder=" " required><label for="f-email">Email</label></div>
-      <div class="fld"><textarea id="f-msg" rows="4" placeholder=" " required></textarea><label for="f-msg">Tell us about the project</label></div>
-      <button class="send" type="submit" data-mag>Send message →</button>
-      <span class="note" id="f-note" aria-live="polite"></span>
-    </form>
-  </div>
-</div></section>${footer()}`;
 
 /* ---------- smooth scroll ---------- */
 let lenis = null;
@@ -888,7 +870,6 @@ app.addEventListener('click', e => {
   const v = (b.dataset.k === 'v' ? cur_p.videos : cur_p.images)[+b.dataset.i];
   openLB(b.dataset.k === 'v' ? v.video : v.cover, v.title, v.client || cur_p.title, b.dataset.k === 'i');
 });
-app.addEventListener('submit', e => { e.preventDefault(); document.getElementById('f-note').textContent = 'Preview only: the form gets connected to your email before the site goes live.'; });
 const card = el => el?.closest?.('.tile, .mod');
 const vid = c => c?.querySelector('video[data-live]');
 app.addEventListener('pointerover', e => { const c = card(e.target), v = vid(c); if (v && !c.contains(e.relatedTarget)) { c.classList.add('playing'); v.play().catch(() => {}); } });
@@ -928,11 +909,11 @@ const render = (key, anchor) => {
   binders.splice(0).forEach(b => b.kill?.());
   ST?.getAll().forEach(t => t.kill());
   cur_p = PROJECTS.find(p => p.id === key) || null;
-  app.innerHTML = cur_p ? project(cur_p) : key === 'about' ? about() : home();
-  page = cur_p ? cur_p.id : key === 'about' ? 'about' : 'home';
-  document.title = (cur_p ? cur_p.title + ' · ' : page === 'about' ? 'About me · ' : '') + BRAND.name;
+  app.innerHTML = cur_p ? project(cur_p) : home();
+  page = cur_p ? cur_p.id : 'home';
+  document.title = (cur_p ? cur_p.title + ' · ' : '') + BRAND.name;
   document.getElementById('back').hidden = page === 'home';
-  document.querySelectorAll('nav a[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === (page === 'about' ? 'about' : 'work')));
+  document.querySelectorAll('nav a[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === 'work'));
   scrollTop(0, true);
   liveVideos(app); hiVideo(app); mag(app); tilt(app); marquees(app); services(app); reveals(app); heroWords();
   ST?.refresh();
@@ -942,7 +923,7 @@ const render = (key, anchor) => {
 const target = () => {
   const h = location.hash.slice(1) || 'home';
   if (PROJECTS.some(p => p.id === h)) return [h, null];
-  if (h === 'about') return ['about', null];
+  if (h === 'about') return ['home', null];
   if (h === 'contact') return [page || 'home', 'contact'];
   return ['home', h === 'home' ? null : h];
 };
@@ -951,11 +932,11 @@ const curtain = document.getElementById('curtain'), ctxt = document.getElementBy
 let busy = false;
 const go = () => {
   const [key, anchor] = target();
-  const same = (PROJECTS.find(p => p.id === key)?.id || (key === 'about' ? 'about' : 'home')) === page;
+  const same = (PROJECTS.find(p => p.id === key)?.id || 'home') === page;
   if (same) { if (anchor) scrollToEl(document.getElementById(anchor) || app); else scrollTop(0); return; }
   if (!MOTION || busy) { render(key, anchor); intro(app); return; }
   busy = true;
-  ctxt.textContent = PROJECTS.find(p => p.id === key)?.title || (key === 'about' ? 'About me' : BRAND.name);
+  ctxt.textContent = PROJECTS.find(p => p.id === key)?.title || BRAND.name;
   G.timeline({ onComplete: () => { busy = false; } })
     .set(curtain, { transformOrigin: 'bottom' })
     .to(curtain, { scaleY: 1, duration: .7, ease: 'expo.inOut' })
