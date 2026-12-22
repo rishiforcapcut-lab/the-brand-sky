@@ -14,7 +14,20 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Studio portfolio site</title>
+<title>The Brand Sky</title>
+<meta name="description" content="The Brand Sky makes AI videos, UGC ads, video edits, thumbnails and complete content for brands and creators, from the first idea to the posted reel.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="canonical" href="https://the-brand-sky.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Brand Sky · AI videos and content for brands">
+<meta property="og:description" content="The Brand Sky makes AI videos, UGC ads, video edits, thumbnails and complete content for brands and creators, from the first idea to the posted reel.">
+<meta property="og:url" content="https://the-brand-sky.vercel.app/">
+<meta property="og:image" content="https://the-brand-sky.vercel.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="The Brand Sky: a cinematic portfolio website for a studio that makes AI videos, video edits, thumbnails and content for client accounts. A preloader counter, a full-screen hero with kinetic type, scroll-reactive marquees, large work tiles with clip reveals and a glowing light-trail cursor with sparks on click, a small hover label, a services list and a big contact footer. Dark, grainy, award-site style with clean Geist type with heavy motion, in the spirit of creative agency and film studio websites.">
 <style>
 @font-face{font-family:Geist;font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/geist-400.woff2) format('woff2')}
@@ -124,6 +137,8 @@ nav a,.back{white-space:nowrap}
 /* marquee */
 .mq{border-block:1px solid var(--line);overflow:hidden;padding-block:clamp(14px,1.6vw,20px)}
 .mq .tr{display:flex;width:max-content}
+.mq .tr.css{animation:mqx 40s linear infinite}.mq .tr.css.rev{animation-direction:reverse}
+@keyframes mqx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .mq span{font:500 clamp(15px,1.3vw,19px)/1 Geist,sans-serif;letter-spacing:.02em;color:var(--soft);white-space:nowrap;display:inline-flex;align-items:center}
 .mq span em{font-style:normal;color:var(--acc);margin:0 clamp(18px,2.4vw,36px)}
 .mq.alt span{color:transparent;-webkit-text-stroke:1px var(--ink)}
@@ -328,7 +343,7 @@ html.touch header{-webkit-backdrop-filter:none;backdrop-filter:none}
   .mod .cap{padding-top:9px}
   .mod .cap b{font-size:14.5px;line-height:1.25}
   .mod .cap .lab{font-size:11.5px;line-height:1.35}
-  .media .live{left:8px;bottom:8px;padding:4px 8px;font-size:10.5px}
+  .media .live{left:8px;bottom:8px;padding:4px 8px;font-size:11px}
   .wides{gap:26px}
   .nextp{padding-block:64px;margin-top:56px}
   .nextp .big{font-size:clamp(40px,13vw,64px)}
@@ -401,7 +416,7 @@ const BRAND = {
   statement: 'From the first idea to the final post, we write, generate, edit and design content that people stop scrolling for.',
   photo: 'assets/brand/me.jpg',
   bio: [
-    "I'm Hrushikesh Sawant, a videographer and video editor from Pune with 4+ years of experience, and the founder of The Brand Sky.",
+    "I'm Hrushikesh Sawant, a videographer and video editor with 4+ years of experience, and the founder of The Brand Sky.",
     'I help creators and brands turn ideas into high-performing short-form content. Having worked with top creators, I focus on storytelling, editing and content strategy that boosts reach, engagement and growth. From concept to final cut, I build content that connects and converts.'
   ],
   email: 'thebrandskyinfo@gmail.com',
@@ -652,7 +667,8 @@ if (MOTION && L && FINE) {
   G.ticker.add(t => lenis.raf(t * 1000)); G.ticker.lagSmoothing(0);
 }
 const scrollTop = (y = 0, immediate) => lenis ? lenis.scrollTo(y, { immediate, duration: 1.6 }) : scrollTo(0, typeof y === 'number' ? y : 0);
-const scrollToEl = el => lenis ? lenis.scrollTo(el, { duration: 1.6, offset: -20 }) : el.scrollIntoView();
+// sync Lenis with any jump the browser already made (address bar, Back/Forward), then glide to the section
+const scrollToEl = el => { if (!lenis) return el.scrollIntoView(); lenis.scrollTo(scrollY, { immediate: true, force: true }); lenis.scrollTo(el, { duration: 1.6, offset: -20, force: true }); };
 
 /* ---------- scroll hint: shows while there is more page below ---------- */
 {
@@ -782,7 +798,7 @@ const heroWords = () => {
   }, 2600);
 };
 
-const marquees = root => { if (!MOTION) return;
+const marquees = root => { if (!MOTION) { if (!RM) root.querySelectorAll('.mq .tr').forEach((tr, k) => tr.classList.add('css', k % 2 ? 'rev' : 'fwd')); return; }
   root.querySelectorAll('.mq .tr').forEach((tr, k) => {
     const dir = k % 2 ? 1 : -1;
     binders.push(G.fromTo(tr, { xPercent: dir < 0 ? 0 : -50 }, { xPercent: dir < 0 ? -50 : 0, duration: 40, ease: 'none', repeat: -1 }));
