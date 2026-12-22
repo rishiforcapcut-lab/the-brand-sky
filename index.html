@@ -2,6 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>
+/* open the site with ?debug to see what the phone reports */
+(function () {
+  if (!/[?&]debug/.test(location.search)) return;
+  var box, lines = [];
+  window.__dbg = function (m) { lines.push(String(m)); if (!box && document.body) { box = document.createElement('pre'); box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483647;max-height:45vh;overflow:auto;margin:0;padding:10px;background:#fff;color:#000;font:12px/1.4 monospace;white-space:pre-wrap;border-radius:8px'; document.body.appendChild(box); } if (box) box.textContent = lines.join('\n'); };
+  addEventListener('error', function (e) { __dbg('ERROR: ' + e.message + ' @ ' + (e.filename || '').split('/').pop() + ':' + e.lineno); }, true);
+  addEventListener('unhandledrejection', function (e) { __dbg('REJECT: ' + (e.reason && e.reason.message || e.reason)); });
+  addEventListener('load', function () { setTimeout(function () { __dbg('UA: ' + navigator.userAgent); __dbg('gsap: ' + !!window.gsap + ', ScrollTrigger: ' + !!window.ScrollTrigger + ', Lenis: ' + !!window.Lenis); __dbg('screen: ' + innerWidth + 'x' + innerHeight + ', touch: ' + matchMedia('(pointer:coarse)').matches); __dbg('page height: ' + document.documentElement.scrollHeight + ', sections: ' + document.querySelectorAll('section').length); }, 3000); });
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Studio portfolio site</title>
 <meta name="claude:search" content="The Brand Sky: a cinematic portfolio website for a studio that makes AI videos, video edits, thumbnails and content for client accounts. A preloader counter, a full-screen hero with kinetic type, scroll-reactive marquees, large work tiles with clip reveals and a glowing light-trail cursor with sparks on click, a small hover label, a services list and a big contact footer. Dark, grainy, award-site style with clean Geist type with heavy motion, in the spirit of creative agency and film studio websites.">
@@ -526,7 +537,8 @@ const G = window.gsap, ST = window.ScrollTrigger, L = window.Lenis;
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
 document.documentElement.classList.toggle('touch', !FINE);
-const MOTION = !!G && !RM;
+// phones and tablets get a calm, static version: nothing waits on an animation to become visible
+const MOTION = !!G && !RM && FINE;
 if (G && ST) G.registerPlugin(ST);
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
